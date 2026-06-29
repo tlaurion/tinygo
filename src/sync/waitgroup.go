@@ -84,6 +84,10 @@ func (wg *WaitGroup) Wait() {
 	}
 }
 
+// Go calls the given function in a new goroutine.
+// It blocks until the goroutine has started.
+// It adds 1 to the WaitGroup counter before starting, and
+// calls Done when the goroutine completes.
 func (wg *WaitGroup) Go(f func()) {
 	wg.Add(1)
 	go func() {
